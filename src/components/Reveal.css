@@ -1,0 +1,39 @@
+/**
+ * Styles pour le composant Reveal
+ * Animation de révélation au scroll
+ */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all var(--transition-slow);
+}
+
+.reveal--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Variantes d'animation */
+.reveal--fade {
+  transform: none;
+}
+
+.reveal--slide-left {
+  transform: translateX(-30px);
+}
+
+.reveal--slide-right {
+  transform: translateX(30px);
+}
+
+.reveal--scale {
+  transform: scale(0.95);
+}
+
+.reveal--visible.reveal--fade,
+.reveal--visible.reveal--slide-left,
+.reveal--visible.reveal--slide-right,
+.reveal--visible.reveal--scale {
+  transform: none;
+}

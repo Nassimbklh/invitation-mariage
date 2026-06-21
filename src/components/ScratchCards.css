@@ -1,0 +1,193 @@
+/**
+ * Section Cartes à Gratter
+ */
+
+.scratch-cards-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #8B1538 0%, #5a1f36 100%);
+  padding: 6rem 2rem;
+}
+
+.scratch-cards-section__content {
+  max-width: 1200px;
+  width: 100%;
+  text-align: center;
+}
+
+.scratch-cards-section__title {
+  font-family: 'Great Vibes', cursive;
+  font-size: 4rem;
+  color: #f9f5f0;
+  font-weight: 400;
+  margin: 0 0 1rem 0;
+}
+
+.scratch-cards-section__subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  color: #D4AF37;
+  font-weight: 300;
+  letter-spacing: 0.05em;
+  margin: 0 0 4rem 0;
+}
+
+.scratch-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3rem;
+  margin-top: 3rem;
+}
+
+/* Carte individuelle */
+.scratch-card {
+  background: linear-gradient(135deg, #f9f5f0 0%, #f8f4e8 100%);
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  border: 3px solid #D4AF37;
+  transition: transform 0.3s ease;
+}
+
+.scratch-card:hover {
+  transform: translateY(-5px);
+}
+
+.scratch-card__title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  color: #8B1538;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.scratch-card__icon {
+  font-size: 2.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.scratch-card__container {
+  position: relative;
+  width: 100%;
+  height: 150px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: white;
+  border: 2px solid #D4AF37;
+}
+
+/* Contenu caché */
+.scratch-card__hidden {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  color: #8B1538;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 1rem;
+  text-align: center;
+  background: linear-gradient(135deg, #ffffff 0%, #f9f5f0 100%);
+}
+
+/* Canvas à gratter */
+.scratch-card__canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+
+.scratch-card__canvas:active {
+  cursor: grabbing;
+}
+
+/* Responsive */
+@media (max-width: 968px) {
+  .scratch-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    max-width: 500px;
+    margin: 3rem auto 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .scratch-cards-section {
+    padding: 4rem 1.5rem;
+  }
+
+  .scratch-cards-section__title {
+    font-size: 3.2rem;
+  }
+
+  .scratch-cards-section__subtitle {
+    font-size: 1.1rem;
+  }
+
+  .scratch-card {
+    padding: 1.8rem;
+  }
+
+  .scratch-card__title {
+    font-size: 1.6rem;
+  }
+
+  .scratch-card__icon {
+    font-size: 2.2rem;
+  }
+
+  .scratch-card__container {
+    height: 130px;
+  }
+
+  .scratch-card__hidden {
+    font-size: 1.7rem;
+  }
+}
+
+@media (max-width: 440px) {
+  .scratch-cards-section {
+    padding: 3rem 1rem;
+  }
+
+  .scratch-cards-section__title {
+    font-size: 2.5rem;
+  }
+
+  .scratch-cards-section__subtitle {
+    font-size: 1rem;
+    padding: 0 1rem;
+  }
+
+  .scratch-card {
+    padding: 1.5rem;
+  }
+
+  .scratch-card__title {
+    font-size: 1.4rem;
+  }
+
+  .scratch-card__icon {
+    font-size: 2rem;
+  }
+
+  .scratch-card__container {
+    height: 120px;
+  }
+
+  .scratch-card__hidden {
+    font-size: 1.5rem;
+  }
+}

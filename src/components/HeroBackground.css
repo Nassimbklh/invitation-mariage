@@ -1,0 +1,103 @@
+/**
+ * Styles pour HeroBackground - Fond premium avec effets
+ */
+
+.hero-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  overflow: hidden;
+}
+
+/* Photo de couple (si fournie) */
+.hero-background__photo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: sepia(0.15) blur(3px);
+  animation: fadeIn 0.8s ease-out, subtleParallax 20s ease-in-out infinite;
+}
+
+/* Dégradé vintage (fallback) */
+.hero-background__gradient {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    160deg,
+    #2d0f1f 0%,
+    #5a1f36 40%,
+    #8b4a5a 70%,
+    #d4af37 100%
+  );
+  animation: fadeIn 0.8s ease-out;
+}
+
+/* Blur subtil supplémentaire */
+.hero-background__blur {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  backdrop-filter: blur(1px);
+  -webkit-backdrop-filter: blur(1px);
+}
+
+/* Vignette sombre (zoom inward) */
+.hero-background__vignette {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 0%,
+    transparent 40%,
+    rgba(0, 0, 0, 0.3) 70%,
+    rgba(0, 0, 0, 0.6) 100%
+  );
+  animation: fadeIn 0.8s ease-out 0.2s both;
+}
+
+/* Overlay bordeaux semi-transparent */
+.hero-background__overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(45, 15, 31, 0.35);
+  animation: fadeIn 0.8s ease-out 0.3s both;
+}
+
+/* Animation parallax subtile */
+@keyframes subtleParallax {
+  0%, 100% {
+    transform: scale(1.05) translateY(0);
+  }
+  50% {
+    transform: scale(1.05) translateY(-10px);
+  }
+}
+
+/* Animation fade-in */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

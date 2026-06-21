@@ -1,0 +1,106 @@
+/**
+ * Styles pour le composant Countdown
+ * Compte à rebours élégant avec séparateurs
+ */
+
+.countdown {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(184, 154, 90, 0.3);
+}
+
+.countdown__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.countdown__number {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  color: var(--burgundy-dark);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.countdown__label {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  color: var(--burgundy-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 300;
+}
+
+.countdown__separator {
+  color: var(--burgundy-accent);
+  font-size: 1.1rem;
+  opacity: 0.5;
+  margin: 0 0.2rem;
+}
+
+.countdown__message {
+  font-family: var(--font-script);
+  font-size: 2rem;
+  color: var(--burgundy-dark);
+  text-align: center;
+  margin: 0;
+}
+
+/* Mode clair (texte blanc pour fond sombre) */
+.countdown--light .countdown__number,
+.countdown--light .countdown__message {
+  color: var(--cream);
+}
+
+.countdown--light .countdown__label,
+.countdown--light .countdown__separator {
+  color: var(--cream-light);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .countdown {
+    gap: 0.5rem;
+  }
+
+  .countdown__number {
+    font-size: 1.5rem;
+  }
+
+  .countdown__label {
+    font-size: 0.7rem;
+  }
+
+  .countdown__separator {
+    font-size: 1rem;
+  }
+
+  .countdown__message {
+    font-size: 1.8rem;
+  }
+}
+
+@media (max-width: 440px) {
+  .countdown {
+    gap: 0.4rem;
+  }
+
+  .countdown__number {
+    font-size: 1.3rem;
+  }
+
+  .countdown__label {
+    font-size: 0.65rem;
+  }
+
+  .countdown__message {
+    font-size: 1.5rem;
+  }
+}

@@ -1,0 +1,150 @@
+/**
+ * Section Location avec carte Google Maps
+ * Palette : Bordeaux profond, crème, or discret
+ */
+
+.location {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #3b0918 0%, #5a1626 100%);
+  padding: 5rem 2rem;
+}
+
+.location__content {
+  max-width: 900px;
+  width: 100%;
+  text-align: center;
+}
+
+.location__line-top {
+  margin: 0 auto 3rem;
+  opacity: 0.6;
+}
+
+.location__title {
+  font-family: 'Pinyon Script', cursive;
+  font-size: 4rem;
+  color: #f4f0e6;
+  font-weight: 400;
+  margin: 0 0 2rem 0;
+}
+
+.location__info {
+  margin-bottom: 3rem;
+}
+
+.location__venue-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  color: #f4f0e6;
+  font-weight: 500;
+  margin: 0 0 1rem 0;
+}
+
+.location__address,
+.location__city {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1rem;
+  color: #b89a5a;
+  font-weight: 300;
+  margin: 0.3rem 0;
+  letter-spacing: 0.05em;
+}
+
+.location__map-container {
+  width: 100%;
+  height: 450px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(59, 9, 24, 0.15);
+  margin-bottom: 2rem;
+  border: 2px solid #b89a5a;
+}
+
+.location__map {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.location__directions {
+  display: inline-block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #3b0918;
+  background: linear-gradient(135deg, #f4f0e6 0%, #f8f4e8 100%);
+  padding: 1rem 2.5rem;
+  border: 2px solid #b89a5a;
+  border-radius: 50px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(185, 154, 90, 0.3);
+}
+
+.location__directions:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(185, 154, 90, 0.5);
+  background: linear-gradient(135deg, #f8f4e8 0%, #f4f0e6 100%);
+}
+
+.location__line-bottom {
+  margin: 3rem auto 0;
+  opacity: 0.6;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .location {
+    padding: 4rem 1.5rem;
+  }
+
+  .location__title {
+    font-size: 3.2rem;
+  }
+
+  .location__venue-name {
+    font-size: 1.7rem;
+  }
+
+  .location__map-container {
+    height: 350px;
+  }
+
+  .location__directions {
+    font-size: 0.85rem;
+    padding: 0.9rem 2rem;
+  }
+}
+
+@media (max-width: 440px) {
+  .location {
+    padding: 3rem 1rem;
+  }
+
+  .location__title {
+    font-size: 2.5rem;
+  }
+
+  .location__venue-name {
+    font-size: 1.4rem;
+  }
+
+  .location__address,
+  .location__city {
+    font-size: 0.9rem;
+  }
+
+  .location__map-container {
+    height: 280px;
+  }
+
+  .location__directions {
+    font-size: 0.8rem;
+    padding: 0.8rem 1.8rem;
+  }
+}

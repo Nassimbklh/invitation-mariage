@@ -1,0 +1,183 @@
+/**
+ * Programme - Timeline élégante minimaliste
+ * Palette : Bordeaux profond, crème, or discret
+ */
+
+.programme {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #f4f0e6 0%, #f8f4e8 100%);
+  padding: 6rem 2rem;
+}
+
+.programme__content {
+  max-width: 800px;
+  width: 100%;
+}
+
+.programme__title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3rem;
+  color: #3b0918;
+  font-weight: 600;
+  text-align: center;
+  margin: 0 0 4rem 0;
+  letter-spacing: 0.05em;
+}
+
+/* Timeline */
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+/* Ligne verticale fine */
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 20px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(180deg, #b89a5a 0%, rgba(185, 154, 90, 0.3) 100%);
+}
+
+.timeline__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 2rem;
+  position: relative;
+}
+
+/* Icône SVG */
+.timeline__icon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #ffffff 0%, #f9f5f0 100%);
+  border: 1px solid #b89a5a;
+  border-radius: 50%;
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 2px 8px rgba(59, 9, 24, 0.1);
+}
+
+/* Contenu */
+.timeline__content {
+  flex: 1;
+  padding-bottom: 1rem;
+}
+
+.timeline__time {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.75rem;
+  color: #b89a5a;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.timeline__title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  color: #3b0918;
+  font-weight: 600;
+  margin: 0.5rem 0;
+  letter-spacing: 0.02em;
+}
+
+.timeline__description {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.95rem;
+  color: #6e5a4d;
+  font-weight: 300;
+  margin: 0.5rem 0 0 0;
+  line-height: 1.6;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .programme {
+    padding: 4rem 1.5rem;
+  }
+
+  .programme__title {
+    font-size: 2.5rem;
+  }
+
+  .timeline::before {
+    left: 16px;
+  }
+
+  .timeline__item {
+    gap: 1.5rem;
+  }
+
+  .timeline__icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .timeline__icon svg {
+    transform: scale(0.85);
+  }
+
+  .timeline__title {
+    font-size: 1.3rem;
+  }
+
+  .timeline__description {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 440px) {
+  .programme {
+    padding: 3rem 1rem;
+  }
+
+  .programme__title {
+    font-size: 2rem;
+    margin-bottom: 3rem;
+  }
+
+  .timeline {
+    gap: 2rem;
+  }
+
+  .timeline::before {
+    left: 14px;
+  }
+
+  .timeline__item {
+    gap: 1rem;
+  }
+
+  .timeline__icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .timeline__icon svg {
+    transform: scale(0.75);
+  }
+
+  .timeline__time {
+    font-size: 0.7rem;
+  }
+
+  .timeline__title {
+    font-size: 1.2rem;
+  }
+
+  .timeline__description {
+    font-size: 0.85rem;
+  }
+}

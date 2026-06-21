@@ -1,0 +1,156 @@
+/**
+ * Save the Date - Countdown élégant minimaliste
+ * Palette : Bordeaux profond, crème, or discret
+ */
+
+.save-the-date {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #3b0918 0%, #5a1626 100%);
+  padding: 4rem 2rem;
+}
+
+.save-the-date__content {
+  max-width: 800px;
+  text-align: center;
+}
+
+.save-the-date__flourish {
+  margin: 0 auto 2rem;
+  opacity: 0.7;
+}
+
+.save-the-date__title {
+  font-family: 'Pinyon Script', cursive;
+  font-size: 4rem;
+  color: #f4f0e6;
+  font-weight: 400;
+  margin: 0 0 1rem 0;
+}
+
+.save-the-date__subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  color: #b89a5a;
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin: 0 0 2rem 0;
+}
+
+.save-the-date__line {
+  margin: 2rem auto;
+}
+
+/* Countdown */
+.countdown {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin: 3rem 0;
+}
+
+.countdown__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.countdown__value {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 3.5rem;
+  color: #f4f0e6;
+  font-weight: 200;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown__label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.75rem;
+  color: #b89a5a;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 300;
+}
+
+.countdown__separator {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  color: #b89a5a;
+  opacity: 0.5;
+  margin-top: -1.5rem;
+}
+
+.save-the-date__flourish-bottom {
+  margin: 3rem auto 0;
+  opacity: 0.7;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .save-the-date__title {
+    font-size: 3.2rem;
+  }
+
+  .save-the-date__subtitle {
+    font-size: 1.1rem;
+  }
+
+  .countdown {
+    gap: 1rem;
+  }
+
+  .countdown__value {
+    font-size: 2.8rem;
+  }
+
+  .countdown__label {
+    font-size: 0.7rem;
+  }
+
+  .countdown__separator {
+    font-size: 1.8rem;
+  }
+}
+
+@media (max-width: 440px) {
+  .save-the-date {
+    padding: 3rem 1rem;
+  }
+
+  .save-the-date__title {
+    font-size: 2.5rem;
+  }
+
+  .save-the-date__subtitle {
+    font-size: 1rem;
+  }
+
+  .countdown {
+    gap: 0.8rem;
+  }
+
+  .countdown__value {
+    font-size: 2.2rem;
+  }
+
+  .countdown__label {
+    font-size: 0.65rem;
+  }
+
+  .countdown__separator {
+    font-size: 1.5rem;
+    margin-top: -1rem;
+  }
+
+  .save-the-date__flourish,
+  .save-the-date__flourish-bottom {
+    transform: scale(0.8);
+  }
+}

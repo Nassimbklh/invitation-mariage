@@ -1,0 +1,491 @@
+/**
+ * Styles pour la carte d'invitation finale
+ * Design simple et élégant
+ */
+
+/* Container plein écran */
+.invitation-card-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  overflow-y: auto;
+  z-index: 9999;
+  animation: containerFadeIn 0.8s ease-out forwards;
+}
+
+@keyframes containerFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Fond bordeaux */
+.invitation-card-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(160deg, #2d0f1f 0%, #5a1f36 50%, #4a1f2f 100%);
+  z-index: -1;
+}
+
+/* Carte principale */
+.invitation-card {
+  position: relative;
+  max-width: 700px;
+  width: 100%;
+  background: linear-gradient(180deg, #ffffff 0%, #f9f5f0 100%);
+  border-radius: 20px;
+  padding: 60px 50px;
+
+  /* Bordure dentelle bordeaux */
+  border: 25px solid #2d0f1f;
+  box-shadow:
+    0 0 0 3px #d4af37,
+    0 0 0 5px #2d0f1f,
+    inset 0 0 0 2px rgba(212, 175, 55, 0.3),
+    inset 0 0 60px rgba(45, 15, 31, 0.05),
+    0 30px 80px rgba(0, 0, 0, 0.5);
+
+  animation: cardSlideUp 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Animation de sortie de l'enveloppe */
+@keyframes cardSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(100px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Épingle en haut */
+.invitation-card__pin {
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
+  animation: pinDrop 0.6s ease-out 1s forwards;
+  opacity: 0;
+}
+
+@keyframes pinDrop {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+/* Contenu de la carte */
+.invitation-card__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  text-align: center;
+}
+
+/* En-tête */
+.invitation-card__header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.invitation-card__intro {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: #8b7d78;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-weight: 300;
+  margin: 0;
+}
+
+.invitation-card__title {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  color: #2d0f1f;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  margin: 0;
+}
+
+/* Noms des mariés */
+.invitation-card__names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0;
+}
+
+.invitation-card__name {
+  font-family: var(--font-script);
+  font-size: 52px;
+  color: #2d0f1f;
+  font-weight: 400;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.invitation-card__ampersand {
+  font-family: var(--font-script);
+  font-size: 38px;
+  color: #d4af37;
+  margin: -8px 0;
+}
+
+/* Fioriture */
+.invitation-card__flourish {
+  margin: 8px 0;
+}
+
+/* Date et heure */
+.invitation-card__datetime {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.invitation-card__date {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  color: #2d0f1f;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  margin: 0;
+}
+
+.invitation-card__time {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  color: #5a2a3a;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  margin: 0;
+}
+
+/* Ligne séparatrice */
+.invitation-card__divider {
+  width: 80px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, #d4af37 50%, transparent 100%);
+  margin: 12px 0;
+}
+
+/* Lieu */
+.invitation-card__venue {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.invitation-card__venue-name {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  color: #2d0f1f;
+  font-weight: 600;
+  margin: 0;
+}
+
+.invitation-card__venue-address,
+.invitation-card__venue-city {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  color: #8b7d78;
+  font-weight: 400;
+  margin: 0;
+}
+
+.invitation-card__venue-address {
+  font-style: italic;
+}
+
+/* Programme */
+.invitation-card__programme {
+  width: 100%;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(139, 125, 120, 0.3);
+}
+
+.invitation-card__programme-title {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  color: #2d0f1f;
+  font-weight: 600;
+  margin: 0 0 16px 0;
+  text-align: center;
+}
+
+.invitation-card__programme-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px 20px;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.invitation-card__programme-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+}
+
+.invitation-card__programme-time {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  color: #d4af37;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.invitation-card__programme-event {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  color: #5a2a3a;
+  font-weight: 500;
+}
+
+/* Message final */
+.invitation-card__footer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(139, 125, 120, 0.3);
+}
+
+.invitation-card__message {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  color: #5a2a3a;
+  font-style: italic;
+  font-weight: 300;
+  margin: 0;
+}
+
+.invitation-card__signature {
+  font-family: var(--font-script);
+  font-size: 36px;
+  color: #2d0f1f;
+  margin: 8px 0 0 0;
+}
+
+/* Dentelle luxe Vera Wang style */
+.invitation-card__dentelle {
+  position: absolute;
+  top: -30px;
+  left: -30px;
+  right: -30px;
+  bottom: -30px;
+  pointer-events: none;
+  opacity: 0;
+  animation: dentelleFadeIn 1.5s ease-out 1.4s forwards;
+  z-index: 1;
+  filter: drop-shadow(0 10px 30px rgba(45, 15, 31, 0.3));
+}
+
+@keyframes dentelleFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Fleurs décoratives */
+.invitation-card__flower {
+  position: absolute;
+  opacity: 0;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.2));
+  animation: flowerFadeIn 0.8s ease-out forwards, flowerFloat 4s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.invitation-card__flower--top-left {
+  top: -10px;
+  left: -10px;
+  animation-delay: 1.2s, 2s;
+}
+
+.invitation-card__flower--top-right {
+  top: -10px;
+  right: -10px;
+  animation-delay: 1.4s, 2.2s;
+}
+
+.invitation-card__flower--bottom-left {
+  bottom: -10px;
+  left: -10px;
+  animation-delay: 1.6s, 2.4s;
+}
+
+.invitation-card__flower--bottom-right {
+  bottom: -10px;
+  right: -10px;
+  animation-delay: 1.8s, 2.6s;
+}
+
+@keyframes flowerFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8) rotate(-10deg);
+  }
+  to {
+    opacity: 0.8;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes flowerFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(3deg);
+  }
+}
+
+/* ========== RESPONSIVE ========== */
+
+@media (max-width: 768px) {
+  .invitation-card-container {
+    padding: 1.5rem;
+  }
+
+  .invitation-card {
+    max-width: 100%;
+    padding: 50px 40px;
+    border-width: 15px;
+  }
+
+  .invitation-card__name {
+    font-size: 44px;
+  }
+
+  .invitation-card__ampersand {
+    font-size: 32px;
+  }
+
+  .invitation-card__date {
+    font-size: 20px;
+  }
+
+  .invitation-card__time {
+    font-size: 16px;
+  }
+
+  .invitation-card__venue-name {
+    font-size: 22px;
+  }
+
+  .invitation-card__programme-list {
+    grid-template-columns: 1fr;
+  }
+
+  .invitation-card__flower {
+    transform: scale(0.85);
+  }
+}
+
+@media (max-width: 480px) {
+  .invitation-card-container {
+    padding: 1rem;
+  }
+
+  .invitation-card {
+    padding: 40px 30px;
+    border-width: 12px;
+  }
+
+  .invitation-card__pin {
+    transform: translateX(-50%) scale(0.85);
+  }
+
+  .invitation-card__name {
+    font-size: 38px;
+  }
+
+  .invitation-card__ampersand {
+    font-size: 28px;
+  }
+
+  .invitation-card__title {
+    font-size: 24px;
+  }
+
+  .invitation-card__date {
+    font-size: 18px;
+  }
+
+  .invitation-card__time {
+    font-size: 15px;
+  }
+
+  .invitation-card__venue-name {
+    font-size: 20px;
+  }
+
+  .invitation-card__venue-address,
+  .invitation-card__venue-city {
+    font-size: 14px;
+  }
+
+  .invitation-card__programme-title {
+    font-size: 18px;
+  }
+
+  .invitation-card__signature {
+    font-size: 32px;
+  }
+
+  .invitation-card__flower {
+    transform: scale(0.7);
+  }
+}
+
+@media (max-width: 360px) {
+  .invitation-card {
+    padding: 35px 25px;
+    border-width: 10px;
+  }
+
+  .invitation-card__name {
+    font-size: 34px;
+  }
+
+  .invitation-card__ampersand {
+    font-size: 26px;
+  }
+
+  .invitation-card__flower {
+    transform: scale(0.6);
+  }
+}
